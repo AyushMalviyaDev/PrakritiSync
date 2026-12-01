@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AyurSutra — Interactive Demonstration Video & System Walkthrough</title>
+  <style>
+    :root {
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --bg-dark: #081610;
+      --bg-card: rgba(16, 36, 26, 0.85);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --mint-accent: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 20%, #153728 0%, var(--bg-dark) 80%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+    header {
+      background: rgba(8, 22, 16, 0.95);
+      border-bottom: 2px solid var(--gold-primary);
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4af37 0%, #aa841c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #081610;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .container {
+      max-width: 1400px;
+      margin: 32px auto;
+      padding: 0 32px;
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .video-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    video {
+      width: 100%;
+      display: block;
+      background: #000;
+      outline: none;
+    }
+    .chapters-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 12px;
+    }
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chapter-item:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold-primary);
+      transform: translateX(4px);
+    }
+    .chapter-info strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+    .chapter-info span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .time-badge {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .section-title {
+      font-size: 24px;
+      color: var(--gold-primary);
+      margin: 48px 0 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.25);
+      border-color: var(--gold-primary);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .gallery-caption {
+      padding: 14px 16px;
+    }
+    .gallery-caption h4 {
+      font-size: 15px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .gallery-caption p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    .modal img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border: 2px solid var(--gold-primary);
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.9);
+    }
+    .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      font-size: 36px;
+      color: var(--gold-primary);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-badge">
+      <div class="emblem">आ</div>
+      <div>
+        <div class="brand-title">AyurSutra (आयुर्सूत्र)</div>
+        <div class="brand-sub">Automated Panchakarma Clinical Management & Scheduling Platform</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; color: var(--gold-light); background: rgba(212,175,55,0.15); border: 1px solid var(--gold-primary); padding: 6px 16px; border-radius: 20px;">
+      1080p Full HD Video Demonstration
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="grid-main">
+      <!-- Video Player -->
+      <div class="video-card">
+        <video id="mainVideo" controls autoplay muted preload="auto">
+          <source src="demonstration_video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div style="padding: 20px 24px;">
+          <h2 style="font-size: 20px; color: var(--gold-primary); margin-bottom: 6px;">
+            Full System Demonstration Video Walkthrough
+          </h2>
+          <p style="font-size: 14px; color: var(--text-muted);">
+            Captures all 4 user roles (Vaidya, Patient, Therapist, Admin), classical Tridosha evaluations, the 2D interactive Marma visualizer, automated conflict-free slot discovery, in-session telemetry, and hospital-wide audit boards.
+          </p>
+        </div>
+      </div>
+
+      <!-- Chapter Navigation -->
+      <div class="chapters-card">
+        <div class="card-title">
+          <span>Video Chapters & Timeline</span>
+        </div>
+        <div class="chapter-list">
+          <div class="chapter-item" onclick="jumpTo(0)">
+            <div class="chapter-info">
+              <strong>1. Introduction & Overview</strong>
+              <span>Title card, clinical objectives & architecture</span>
+            </div>
+            <div class="time-badge">0:00</div>
+          </div>
+          <div class="chapter-item" onclick="jumpTo(10)">
+            <div class="chapter-info">
+              <strong>2. Authentication & Gateways</strong>
+              <span>Role-based login & English / Hindi bilingual toggle</span>
+            </div>
+            <div class="time-badge">0:10</div>
+          </div>
+          <div class="chapter-item" onclick="jumpTo(35)">
+            <div class="chapter-info">
+              <strong>3. Vaidya Clinical Workflow</strong>
+              <span>Physician dashboard & 3-stage protocol builder</span>
+            </div>
+            <div class="time-badge">0:35</div>
+          </div>
+          <div class="chapter-item" onclick="jumpTo(70)">
+            <div class="chapter-info">
+              <strong>4. Patient Portal & Marma Map</strong>
+              <span>Prakriti record & interactive 2D anatomical map</span>
+            </div>
+            <div class="time-badge">1:10</div>
+          </div>
+          <div class="chapter-item" onclick="jumpTo(105)">
+            <div class="chapter-info">
+              <strong>5. Smart Slot Discovery Concierge</strong>
+              <span>Automated conflict-free scheduling engine & booking</span>
+            </div>
+            <div class="time-badge">1:45</div>
+          </div>
+          <div class="chapter-item" onclick="jumpTo(125)">
+            <div class="chapter-info">
+              <strong>6. Therapist Suite & Vitals Log</strong>
+              <span>Live procedure countdown timer & EHR vitals telemetry</span>
+            </div>
+            <div class="time-badge">2:05</div>
+          </div>
+          <div class="chapter-item" onclick="jumpTo(140)">
+            <div class="chapter-info">
+              <strong>7. Admin Operations & Audit Board</strong>
+              <span>Room occupancy metrics & double-booking prevention logs</span>
+            </div>
+            <div class="time-badge">2:20</div>
+          </div>
+          <div class="chapter-item" onclick="jumpTo(146)">
+            <div class="chapter-info">
+              <strong>8. Technical Specifications</strong>
+              <span>Full-stack summary: React 18, Django 5, JWT, SQLite/PostgreSQL</span>
+            </div>
+            <div class="time-badge">2:26</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- High-Resolution Screenshots Gallery -->
+    <h3 class="section-title">System Architecture & Feature Screenshots Gallery</h3>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.1_Welcome_screen.png')">
+        <img src="screenshots/Figure_7.1_Welcome_screen.png" alt="Welcome Screen">
+        <div class="gallery-caption">
+          <h4>Figure 7.1: Welcome Screen</h4>
+          <p>AyurSutra clinical portal landing screen introducing Panchakarma clinical management.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.2_Role_based_login.png')">
+        <img src="screenshots/Figure_7.2_Role_based_login.png" alt="Role-Based Login">
+        <div class="gallery-caption">
+          <h4>Figure 7.2: Role-Based Authentication</h4>
+          <p>Authentication screen with quick access roles for Vaidya, Therapist, Patient, and Admin.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.3_Vaidya_dashboard.png')">
+        <img src="screenshots/Figure_7.3_Vaidya_dashboard.png" alt="Vaidya Dashboard">
+        <div class="gallery-caption">
+          <h4>Figure 7.3: Vaidya Dashboard</h4>
+          <p>Physician command center displaying active patient cohorts, timetable, and alerts.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.6_Protocol_builder.png')">
+        <img src="screenshots/Figure_7.6_Protocol_builder.png" alt="Protocol Builder">
+        <div class="gallery-caption">
+          <h4>Figure 7.6: Protocol Builder</h4>
+          <p>Configures Purvakarma, Pradhana Karma, and Paschat Karma sessions with dietary pathya.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.5_Marma_visualizer.png')">
+        <img src="screenshots/Figure_7.5_Marma_visualizer.png" alt="Marma Visualizer">
+        <div class="gallery-caption">
+          <h4>Figure 7.5: Interactive Marma Visualizer</h4>
+          <p>2D anatomical body map for exploring vital Marma energy points, Doshas, and therapies.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.4_Prakriti_assessment.png')">
+        <img src="screenshots/Figure_7.4_Prakriti_assessment.png" alt="Prakriti Assessment">
+        <div class="gallery-caption">
+          <h4>Figure 7.4: Prakriti Assessment</h4>
+          <p>Structured evaluation capturing Vata, Pitta, and Kapha constitution, Vikriti, and pulse findings.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.7_Slot_discovery.png')">
+        <img src="screenshots/Figure_7.7_Slot_discovery.png" alt="Slot Discovery">
+        <div class="gallery-caption">
+          <h4>Figure 7.7: Conflict-Free Slot Discovery</h4>
+          <p>Displays verified conflict-free time windows across specialized rooms and therapists.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.8_Booking_confirmation.png')">
+        <img src="screenshots/Figure_7.8_Booking_confirmation.png" alt="Booking Confirmation">
+        <div class="gallery-caption">
+          <h4>Figure 7.8: Booking Confirmation</h4>
+          <p>Confirms locked chamber, assigned therapist, session timetable, and booking reservation.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.9_Therapist_console.png')">
+        <img src="screenshots/Figure_7.9_Therapist_console.png" alt="Therapist Console">
+        <div class="gallery-caption">
+          <h4>Figure 7.9: Therapist Suite Console</h4>
+          <p>Live procedure workspace featuring digital countdown timer and tolerance trackers.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.10_Vitals_and_notes_log.png')">
+        <img src="screenshots/Figure_7.10_Vitals_and_notes_log.png" alt="Vitals Log">
+        <div class="gallery-caption">
+          <h4>Figure 7.10: Vitals & Notes Telemetry</h4>
+          <p>Modal for logging blood pressure, pulse, herbal oils, and therapist clinical notes.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.11_Recovery_tracker.png')">
+        <img src="screenshots/Figure_7.11_Recovery_tracker.png" alt="Recovery Tracker">
+        <div class="gallery-caption">
+          <h4>Figure 7.11: Recovery Tracker</h4>
+          <p>Patient recovery timeline with stage progression, upcoming therapies, and prep guidelines.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.13_Admin_dashboard_room_utilization.png')">
+        <img src="screenshots/Figure_7.13_Admin_dashboard_room_utilization.png" alt="Admin Utilization">
+        <div class="gallery-caption">
+          <h4>Figure 7.13: Admin Room Utilization</h4>
+          <p>Facility-wide KPIs monitoring chamber occupancy rates and phase completion metrics.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.14_Admin_dashboard_therapist_roster_and_audit_logs.png')">
+        <img src="screenshots/Figure_7.14_Admin_dashboard_therapist_roster_and_audit_logs.png" alt="Audit Logs">
+        <div class="gallery-caption">
+          <h4>Figure 7.14: Master Schedule & Audit Roster</h4>
+          <p>Master session timetable with double-booking prevention audit logs and status updates.</p>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openModal('screenshots/Figure_7.12_Profile_and_access.png')">
+        <img src="screenshots/Figure_7.12_Profile_and_access.png" alt="Profile Access">
+        <div class="gallery-caption">
+          <h4>Figure 7.12: Profile & Access Permissions</h4>
+          <p>User profile details, role permissions, emergency contacts, and settings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img id="modalImg" src="" alt="Enlarged View">
+  </div>
+
+  <script>
+    function jumpTo(seconds) {
+      const vid = document.getElementById('mainVideo');
+      if (vid) {
+        vid.currentTime = seconds;
+        vid.play();
+      }
+    }
+    function openModal(imgSrc) {
+      const m = document.getElementById('imageModal');
+      const img = document.getElementById('modalImg');
+      if (m && img) {
+        img.src = imgSrc;
+        m.style.display = 'flex';
+      }
+    }
+    function closeModal() {
+      const m = document.getElementById('imageModal');
+      if (m) m.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

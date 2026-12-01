@@ -1129,7 +1129,7 @@ The repository contains **exactly 12 automated unit and integration tests** exec
 # Section 15: Security, Privacy, and Clinical Data Protection
 
 ### Q15.1: How are passwords stored and secured in AyurSutra?
-**Short answer:** Passwords are never stored in plain text. Django automatically hashes passwords using **PBKDF2 (Password-Based Key Derivation Function 2) with a SHA-256 hash**, configured with thousands of hashing iterations and a unique cryptographic salt per user. When a user submits their password during login, Django hashes the input with the stored salt and compares the resulting hash.
+**Short answer:** Passwords are never stored in plain text. Django automatically hashes passwords using **PBKDF2 (Password-Based Key Derivation Function 2) with a 0**, configured with thousands of hashing iterations and a unique cryptographic salt per user. When a user submits their password during login, Django hashes the input with the stored salt and compares the resulting hash.
 
 ---
 

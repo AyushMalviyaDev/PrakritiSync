@@ -118,7 +118,7 @@ if DATABASE_URL:
 
         DATABASES = {"default": db_config}
 else:
-    use_sqlite = os.environ.get("USE_SQLITE", "False").lower() in ("true", "1")
+    use_sqlite = os.environ.get("USE_SQLITE", "True").lower() in ("true", "1")
     if use_sqlite:
         DATABASES = {
             "default": {
