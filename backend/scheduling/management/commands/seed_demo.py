@@ -32,16 +32,16 @@ class Command(BaseCommand):
 
         users = {}
         for username, email, role, password, first_name, last_name in users_data:
-            user, created = User.objects.get_or_create(
-                username=username,
-                defaults={
-                    "email": email,
-                    "role": role,
-                    "first_name": first_name,
-                    "last_name": last_name,
-                    "is_active": True,
-                },
-            )
+            user = User.objects.filter(email=email).first() or User.objects.filter(username=username).first()
+            if not user:
+                user = User.objects.create(
+                    username=username,
+                    email=email,
+                    role=role,
+                    first_name=first_name,
+                    last_name=last_name,
+                    is_active=True,
+                )
             user.set_password(password)
             user.role = role
             user.email = email
